@@ -1,0 +1,17 @@
+# Exclude Python backend & ML requirements from Vercel (hosted separately on Render)
+api/
+ai/
+pipeline/
+database/
+graph/
+vector/
+scripts/
+models/
+data/
+requirements.txt
+requirements-cloud.txt
+demo_vis.py
+render.yaml
+.venv/
+__pycache__/
+*.md

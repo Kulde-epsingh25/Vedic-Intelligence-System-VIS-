@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    { "source": "/static/:path*", "destination": "/:path*" },
+    { "source": "/health", "destination": "https://vedic-intelligence-system-vis.onrender.com/health" },
+    { "source": "/stats", "destination": "https://vedic-intelligence-system-vis.onrender.com/stats" },
+    { "source": "/ask", "destination": "https://vedic-intelligence-system-vis.onrender.com/ask" },
+    { "source": "/search", "destination": "https://vedic-intelligence-system-vis.onrender.com/search" },
+    { "source": "/texts", "destination": "https://vedic-intelligence-system-vis.onrender.com/texts" },
+    { "source": "/verses", "destination": "https://vedic-intelligence-system-vis.onrender.com/verses" },
+    { "source": "/verse/:path*", "destination": "https://vedic-intelligence-system-vis.onrender.com/verse/:path*" },
+    { "source": "/characters", "destination": "https://vedic-intelligence-system-vis.onrender.com/characters" },
+    { "source": "/character/:path*", "destination": "https://vedic-intelligence-system-vis.onrender.com/character/:path*" },
+    { "source": "/concepts", "destination": "https://vedic-intelligence-system-vis.onrender.com/concepts" },
+    { "source": "/concept/:path*", "destination": "https://vedic-intelligence-system-vis.onrender.com/concept/:path*" },
+    { "source": "/science-links", "destination": "https://vedic-intelligence-system-vis.onrender.com/science-links" },
+    { "source": "/graph/:path*", "destination": "https://vedic-intelligence-system-vis.onrender.com/graph/:path*" },
+    { "source": "/docs", "destination": "https://vedic-intelligence-system-vis.onrender.com/docs" },
+    { "source": "/redoc", "destination": "https://vedic-intelligence-system-vis.onrender.com/redoc" },
+    { "source": "/openapi.json", "destination": "https://vedic-intelligence-system-vis.onrender.com/openapi.json" }
+  ]
+}
