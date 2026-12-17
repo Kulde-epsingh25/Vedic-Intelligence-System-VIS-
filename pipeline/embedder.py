@@ -250,31 +250,98 @@ class Embedder:
             except Exception as e:
                 logger.warning(f"ChromaDB search failed ({e}). Falling back to local keyword matching.")
 
-        # Local database intelligent fallback
+        # Local database intelligent fallback (stopword-filtered + concept/science/character aware)
+        import re
         from database.supabase_client import SupabaseDB
         db = SupabaseDB()
         verses = db.search_verses(source_text_id=filter_text, limit=100)
-        query_words = set(query.lower().split())
+
+        stopwords = {
+            "a", "an", "and", "are", "as", "at", "about", "ancient", "be", "between",
+            "by", "can", "concept", "connection", "do", "does", "explain", "for", "from",
+            "how", "i", "in", "indian", "into", "is", "it", "its", "me", "modern", "of",
+            "on", "or", "reveal", "reveals", "say", "says", "teach", "teaches", "tell",
+            "texts", "that", "the", "their", "this", "to", "us", "vedic", "what", "when",
+            "where", "which", "who", "why", "with", "you", "your",
+        }
+        raw_tokens = re.findall(r"[a-z0-9]+", query.lower())
+        query_words = [t for t in raw_tokens if len(t) >= 2 and t not in stopwords]
+        if not query_words:
+            query_words = [t for t in raw_tokens if len(t) >= 2]
+
+        # Boost verses linked to matching concepts, science parallels, or characters
+        verse_boosts = {}
+        canon_boosts = {}
+        alias_verse_map = {
+            "karma": "BG.2.47", "duty": "BG.2.47", "detachment": "BG.2.47", "fruits": "BG.2.47",
+            "gita": "BG.2.47", "krishna": "BG.2.47", "arjuna": "BG.2.47",
+            "soul": "BG.2.20", "atman": "BG.2.20", "eternal": "BG.2.20", "death": "BG.2.20",
+            "dharma": "BG.4.7", "irreligion": "BG.4.7",
+            "yoga": "YS.1.2", "citta": "YS.1.2", "vritti": "YS.1.2", "nirodha": "YS.1.2",
+            "patanjali": "YS.1.2", "meditation": "YS.1.2", "mind": "YS.1.2", "fluctuations": "YS.1.2",
+            "paramanu": "RV.10.129.1", "quantum": "RV.10.129.1", "atom": "RV.10.129.1",
+            "nasadiya": "RV.10.129.1", "universe": "RV.10.129.1", "creation": "RV.10.129.1", "cosmos": "RV.10.129.1",
+            "tridosha": "CS.1.1", "dosha": "CS.1.1", "ayurveda": "CS.1.1", "vata": "CS.1.1",
+            "pitta": "CS.1.1", "kapha": "CS.1.1", "biology": "CS.1.1", "charaka": "CS.1.1",
+            "earth": "SS.1.1", "gravity": "SS.1.1", "astronomy": "SS.1.1", "aryabhata": "SS.1.1",
+            "akasha": "ISA.1", "brahman": "RV.1.164.46", "truth": "RV.1.164.46",
+        }
+        for qw in query_words:
+            if qw in alias_verse_map:
+                vid = alias_verse_map[qw]
+                verse_boosts[vid] = verse_boosts.get(vid, 0) + 4
+
+        try:
+            for link in db.get_science_links(min_confidence=0.0):
+                link_blob = (
+                    f"{link.get('concept_id', '')} {link.get('domain', '')} "
+                    f"{link.get('modern_title', '')} {link.get('description', '')}"
+                ).lower()
+                hits = sum(1 for qw in query_words if qw in link_blob)
+                if hits > 0 and link.get("verse_id"):
+                    vid = link["verse_id"]
+                    verse_boosts[vid] = verse_boosts.get(vid, 0) + (hits * 3)
+            for ch in db.search_characters():
+                ch_blob = (
+                    f"{ch.get('char_id', '')} {ch.get('name_en', '')} "
+                    f"{ch.get('description', '')} {ch.get('lineage', '')}"
+                ).lower()
+                hits = sum(1 for qw in query_words if qw in ch_blob)
+                if hits > 0 and ch.get("source_text_id"):
+                    st = ch["source_text_id"]
+                    canon_boosts[st] = canon_boosts.get(st, 0) + hits
+        except Exception:
+            pass
 
         scored = []
         for v in verses:
-            score = 0
-            text_blob = f"{v.get('iast', '')} {v.get('translation_en', '')} {v.get('devanagari', '')}".lower()
+            vid = v["verse_id"]
+            src_id = v.get("source_text_id", "")
+            text_blob = (
+                f"{vid} {src_id} {v.get('era', '')} {v.get('iast', '')} "
+                f"{v.get('translation_en', '')} {v.get('devanagari', '')}"
+            ).lower()
+            blob_tokens = set(re.findall(r"[a-z0-9]+", text_blob))
+
+            score = verse_boosts.get(vid, 0) + canon_boosts.get(src_id, 0)
             for qw in query_words:
-                if qw in text_blob:
+                if qw in blob_tokens:
+                    score += 3
+                elif len(qw) >= 4 and qw in text_blob:
                     score += 1
+
             if score > 0 or len(query_words) == 0:
-                similarity = min(0.98, round(0.5 + (score * 0.15), 4))
-                scored.append((similarity, {
+                similarity = min(0.98, round(0.52 + (score * 0.06), 4))
+                scored.append((score, similarity, {
                     "rank": 0,
-                    "verse_id": v["verse_id"],
+                    "verse_id": vid,
                     "text": f"{v['devanagari']}\n{v['iast']}\n{v.get('translation_en', '')}",
                     "similarity": similarity,
-                    "metadata": {"source_text_id": v.get("source_text_id", ""), "era": v.get("era", "")}
+                    "metadata": {"source_text_id": src_id, "era": v.get("era", "")}
                 }))
 
-        scored.sort(key=lambda x: x[0], reverse=True)
-        results = [item[1] for item in scored[:n_results]]
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        results = [item[2] for item in scored[:n_results]]
         for i, r in enumerate(results):
             r["rank"] = i + 1
         return results

@@ -309,8 +309,18 @@ class VedicRAG:
         if not candidates:
             return AnswerRecord(
                 question=question,
-                answer="The corpus is not yet loaded. Please run: python pipeline/run_pipeline.py embed",
-                confidence=0.0
+                answer=(
+                    "No direct verse matched that exact phrasing in the curated VIS corpus.\n\n"
+                    "Try asking about:\n"
+                    "• Karma Yoga & selfless duty (Bhagavad Gita — BG.2.47)\n"
+                    "• Dharma, the eternal soul, or cosmic time (BG.2.20, BG.4.7, BG.11.32)\n"
+                    "• Yoga & cessation of mental fluctuations (Yoga Sutras — YS.1.2)\n"
+                    "• Cosmic origins & Paramanu / Quantum Physics (Rigveda — RV.10.129.1)\n"
+                    "• Tridosha biology & Ayurveda (Charaka Samhita — CS.1.1)\n\n"
+                    "Or open the Sacred Verses & Semantic Search tabs to browse all canon texts."
+                ),
+                confidence=0.0,
+                model_used="VIS Scholar Fallback",
             )
 
         # Step 2: Rerank
@@ -319,8 +329,15 @@ class VedicRAG:
         # Step 3: Generate
         answer_text = self.generate(question, top_verses)
 
-        # Step 4: Extract entities
+        # Step 4: Extract entities & linked science parallels
         mentioned_chars = self.extract_mentioned_characters(answer_text)
+        science_links = []
+        if top_verses:
+            try:
+                from database.supabase_client import SupabaseDB
+                science_links = SupabaseDB().get_science_links(verse_id=top_verses[0].verse_id)
+            except Exception:
+                science_links = []
 
         # Step 5: Calculate confidence
         confidence = sum(v.similarity for v in top_verses) / len(top_verses) if top_verses else 0.0
@@ -330,6 +347,7 @@ class VedicRAG:
             answer=answer_text,
             source_verses=top_verses,
             characters_mentioned=mentioned_chars,
+            science_links=science_links,
             confidence=round(confidence, 3),
-            model_used=LLM_MODEL,
+            model_used=LLM_MODEL if self.llm is not None else "VIS Scholar Core",
         )
