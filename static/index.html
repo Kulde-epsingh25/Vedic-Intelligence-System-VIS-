@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vedic Intelligence System (VIS) — Sacred Sanskrit AI & Science Bridge</title>
+  <title>Vedic Intelligence System (VIS) — Sacred Sanskrit AI &amp; Science Bridge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
@@ -11,29 +11,42 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕉️</text></svg>">
 </head>
 <body>
-  <!-- Background Glow & Stars -->
-  <div class="cosmos-bg">
+  <!-- Subtle Sacred Geometry Atmosphere -->
+  <div class="cosmos-bg" aria-hidden="true">
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
-    <div class="mandala-bg"></div>
+    <svg class="yantra-watermark" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6"/>
+      <circle cx="200" cy="200" r="145" stroke="currentColor" stroke-width="0.7"/>
+      <polygon points="200,32 345,284 55,284" stroke="currentColor" stroke-width="0.7"/>
+      <polygon points="200,368 55,116 345,116" stroke="currentColor" stroke-width="0.7"/>
+      <circle cx="200" cy="200" r="56" stroke="currentColor" stroke-width="0.8"/>
+    </svg>
   </div>
 
   <!-- Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="om-symbol">ॐ</span>
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="om-symbol">ॐ</span>
+        </div>
         <div>
           <h1 class="brand-title">VEDIC INTELLIGENCE SYSTEM</h1>
-          <p class="brand-tagline">AI Semantic Search • Sanskrit Grammar • Modern Science Bridge</p>
+          <p class="brand-tagline">Sacred Sanskrit RAG • Pāṇinian Grammar • Modern Science Bridge</p>
         </div>
       </div>
+
       <div class="header-actions">
-        <div class="stats-badge" id="stats-badge">
+        <div class="stats-badge" id="stats-badge" title="Live Knowledge Base Status">
           <span class="pulse-dot"></span>
           <span id="stats-text">Connecting to Knowledge Base...</span>
         </div>
-        <a href="/docs" target="_blank" class="api-docs-btn" title="Open Swagger OpenAPI Documentation">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="Switch between Dark Temple Obsidian and Light Palm-Leaf Parchment theme">
+          <span id="theme-toggle-icon">☀️</span>
+          <span id="theme-toggle-label">Parchment</span>
+        </button>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="api-docs-btn" title="Open Swagger OpenAPI Documentation">
           <span>⚡ API Docs</span>
         </a>
       </div>
@@ -41,29 +54,29 @@
   </header>
 
   <!-- Navigation Bar -->
-  <nav class="main-nav">
+  <nav class="main-nav" aria-label="Primary sections">
     <div class="nav-container">
-      <button class="nav-btn active" data-tab="ai-scholar">
+      <button class="nav-btn active" data-tab="ai-scholar" type="button">
         <span class="nav-icon">🔮</span>
-        <span>AI Scholar (RAG)</span>
+        <span>AI Scholar</span>
       </button>
-      <button class="nav-btn" data-tab="verse-reader">
+      <button class="nav-btn" data-tab="verse-reader" type="button">
         <span class="nav-icon">📖</span>
         <span>Sacred Verses</span>
       </button>
-      <button class="nav-btn" data-tab="semantic-search">
+      <button class="nav-btn" data-tab="semantic-search" type="button">
         <span class="nav-icon">🔍</span>
         <span>Semantic Search</span>
       </button>
-      <button class="nav-btn" data-tab="character-codex">
+      <button class="nav-btn" data-tab="character-codex" type="button">
         <span class="nav-icon">👥</span>
         <span>Character Codex</span>
       </button>
-      <button class="nav-btn" data-tab="science-bridge">
-        <span class="nav-icon">🌌</span>
+      <button class="nav-btn" data-tab="science-bridge" type="button">
+        <span class="nav-icon">⚛️</span>
         <span>Science Bridge</span>
       </button>
-      <button class="nav-btn" data-tab="knowledge-graph">
+      <button class="nav-btn" data-tab="knowledge-graph" type="button">
         <span class="nav-icon">🕸️</span>
         <span>Knowledge Graph</span>
       </button>
@@ -76,30 +89,38 @@
     <!-- TAB 1: AI SCHOLAR (RAG) -->
     <section id="tab-ai-scholar" class="tab-panel active">
       <div class="panel-hero">
+        <span class="hero-kicker">Anvīkṣikī · Cited Vedic Inquiry</span>
         <h2>Ask the Vedic Intelligence Scholar</h2>
-        <p>Inquire in natural English or Sanskrit. VIS cross-references ancient shlokas, Paninian grammar, and contemporary scientific literature to deliver cited answers.</p>
+        <p>Ask in plain English or Sanskrit. VIS retrieves canonical ślokas, aligns Pāṇinian word roots, and links peer-reviewed scientific parallels.</p>
       </div>
 
-      <!-- Quick prompts -->
+      <!-- Quick Sample Prompts -->
       <div class="prompt-chips-wrap">
-        <span class="chips-label">Sample Inquiries:</span>
+        <span class="chips-label">Try a Guided Inquiry</span>
         <div class="prompt-chips">
-          <button class="chip" data-q="What does Krishna teach about duty without attachment to fruits in the Gita?">Karma Yoga & Detachment</button>
-          <button class="chip" data-q="How does Patanjali define the cessation of mental fluctuations (citta-vritti-nirodha)?">Yoga & Mind Mastery</button>
-          <button class="chip" data-q="Explain the ancient Vedic concept of Paramanu and its connection to Quantum Physics">Paramanu & Quantum Physics</button>
-          <button class="chip" data-q="What does the Nasadiya Sukta reveal about the creation of the Universe?">Cosmic Creation Hymn</button>
-          <button class="chip" data-q="How does Ayurveda explain the tripartite biological energies (Tridosha)?">Tridosha Biology</button>
+          <button class="chip" type="button" data-q="What does Krishna teach about duty without attachment to fruits in the Gita?">Karma Yoga &amp; Detachment</button>
+          <button class="chip" type="button" data-q="How does Patanjali define the cessation of mental fluctuations (citta-vritti-nirodha)?">Yoga &amp; Mind Mastery</button>
+          <button class="chip" type="button" data-q="Explain the ancient Vedic concept of Paramanu and its connection to Quantum Physics">Paramāṇu &amp; Quantum Physics</button>
+          <button class="chip" type="button" data-q="What does the Nasadiya Sukta reveal about the creation of the Universe?">Cosmic Creation Hymn</button>
+          <button class="chip" type="button" data-q="How does Ayurveda explain the tripartite biological energies (Tridosha)?">Tridoṣa Biology</button>
         </div>
       </div>
 
-      <!-- Query Box -->
+      <!-- Query Input Card -->
       <div class="query-box-card">
         <div class="input-wrapper">
-          <textarea id="ai-query-input" placeholder="Type any philosophical, cosmological, or scientific question about ancient Indian texts..." rows="3"></textarea>
-          <button id="btn-submit-ask" class="primary-btn">
-            <span>Inquire</span>
-            <span class="btn-arrow">➔</span>
-          </button>
+          <label for="ai-query-input" class="sr-only">Ask a question about Vedic texts</label>
+          <textarea id="ai-query-input" placeholder="Type any philosophical, cosmological, or scientific question about ancient Indian texts... (Press Enter to inquire, Shift+Enter for newline)" rows="3"></textarea>
+          <div class="query-footer-bar">
+            <span class="keyboard-hint">Press <kbd>Enter</kbd> to submit · <kbd>Shift+Enter</kbd> for new line</span>
+            <div class="query-actions">
+              <button id="btn-clear-ask" class="ghost-btn" type="button">Clear</button>
+              <button id="btn-submit-ask" class="primary-btn" type="button">
+                <span>Inquire</span>
+                <span class="btn-arrow">➔</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -110,7 +131,10 @@
             <span class="badge confidence-badge" id="ai-confidence">Confidence: 95%</span>
             <span class="badge model-badge" id="ai-model">Vedic-RAG Core</span>
           </div>
-          <button id="btn-speak-answer" class="icon-action-btn" title="Pronounce Sanskrit verse">🔊 Recite</button>
+          <div class="result-action-btns">
+            <button id="btn-copy-answer" class="icon-action-btn" type="button" title="Copy answer &amp; citation">📋 Copy</button>
+            <button id="btn-speak-answer" class="icon-action-btn" type="button" title="Pronounce Sanskrit verse">🔊 Recite</button>
+          </div>
         </div>
 
         <div class="result-body">
@@ -118,7 +142,10 @@
 
           <!-- Cited Shloka Showcase -->
           <div class="shloka-citation-card" id="shloka-citation-box">
-            <div class="shloka-id-tag" id="cited-verse-id">BG.2.47</div>
+            <div class="shloka-top-row">
+              <span class="shloka-id-tag" id="cited-verse-id">BG.2.47</span>
+              <button id="btn-open-cited-verse" class="text-link-btn" type="button">Inspect Grammar →</button>
+            </div>
             <div class="devanagari-text" id="cited-devanagari"></div>
             <div class="iast-text" id="cited-iast"></div>
             <div class="translation-text" id="cited-translation"></div>
@@ -142,14 +169,15 @@
     <!-- TAB 2: SACRED VERSE EXPLORER -->
     <section id="tab-verse-reader" class="tab-panel">
       <div class="panel-hero">
+        <span class="hero-kicker">Grantha-Koṣa · Word-Level Pāṇinian Explorer</span>
         <h2>Sacred Sanskrit Canon (Śloka Explorer)</h2>
-        <p>Explore authoritative verses with full Devanagari calligraphy, IAST transliteration, English exposition, and word-by-word Paninian grammatical breakdown.</p>
+        <p>Explore authoritative verses with Devanāgarī calligraphy, IAST transliteration, exposition, and interactive pada grammar cards.</p>
       </div>
 
       <!-- Filters -->
       <div class="filter-bar">
         <div class="filter-group">
-          <label>Source Canon:</label>
+          <label for="verse-source-filter">Source Canon:</label>
           <select id="verse-source-filter">
             <option value="">All Texts (Sarva-Grantha)</option>
             <option value="BG">Bhagavad Gita (BG)</option>
@@ -157,8 +185,11 @@
             <option value="ISA">Isha Upanishad (ISA)</option>
             <option value="RV">Rigveda (RV)</option>
             <option value="CS">Charaka Samhita (CS)</option>
-            <option value="SS">Surya Siddhanta (SS)</option>
+            <option value="SS">Sushruta Samhita (SS)</option>
           </select>
+        </div>
+        <div class="filter-search-wrap">
+          <input type="text" id="verse-quick-filter" placeholder="Filter verses by keyword or ID (e.g., karma, RV.10)..." />
         </div>
         <div class="verse-counter" id="verse-count-display">Showing 0 verses</div>
       </div>
@@ -172,25 +203,53 @@
     <!-- TAB 3: SEMANTIC SEARCH -->
     <section id="tab-semantic-search" class="tab-panel">
       <div class="panel-hero">
-        <h2>Semantic Search (Anveṣaṇa)</h2>
-        <p>Search by meaning across the entire Sanskrit corpus. Matches conceptual themes even when words differ.</p>
+        <span class="hero-kicker">Anveṣaṇa · Conceptual Vector Retrieval</span>
+        <h2>Semantic Search</h2>
+        <p>Search by concept across the corpus—discover matching ślokas even when exact keywords differ.</p>
+      </div>
+
+      <div class="prompt-chips-wrap">
+        <div class="prompt-chips">
+          <button class="search-chip" type="button" data-sq="eternal soul consciousness">Eternal Soul</button>
+          <button class="search-chip" type="button" data-sq="duty action without desire">Selfless Duty</button>
+          <button class="search-chip" type="button" data-sq="origin of universe vacuum">Cosmic Origin</button>
+          <button class="search-chip" type="button" data-sq="mental discipline yoga meditation">Mental Discipline</button>
+        </div>
       </div>
 
       <div class="search-input-box">
         <input type="text" id="search-query-input" placeholder="Search by meaning: e.g. 'eternal soul', 'equanimity in battle', 'nature of cosmos'...">
-        <button id="btn-submit-search" class="primary-btn">Search</button>
+        <select id="search-source-filter" aria-label="Filter semantic search by canon">
+          <option value="">All Canons</option>
+          <option value="BG">Bhagavad Gita</option>
+          <option value="RV">Rigveda</option>
+          <option value="YS">Yoga Sutras</option>
+          <option value="ISA">Isha Upanishad</option>
+          <option value="CS">Charaka Samhita</option>
+        </select>
+        <button id="btn-submit-search" class="primary-btn" type="button">Search</button>
       </div>
 
       <div class="search-results-list" id="search-results-container">
-        <!-- Rendered dynamically -->
+        <div class="empty-state-card">Enter a philosophical concept above or click a sample topic to search matching ślokas.</div>
       </div>
     </section>
 
     <!-- TAB 4: CHARACTER CODEX -->
     <section id="tab-character-codex" class="tab-panel">
       <div class="panel-hero">
-        <h2>Character Codex & Lineage</h2>
-        <p>Profiles of key protagonists, seers, mathematicians, and avatāras across Indian itihāsas and shāstras.</p>
+        <span class="hero-kicker">Itihāsa &amp; Ṛṣi Profiles</span>
+        <h2>Character Codex &amp; Lineage</h2>
+        <p>Seers, mathematicians, philosophers, and historical lineages across the Sanskrit canon.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-filter-row" id="char-type-filters">
+          <button class="filter-pill active" type="button" data-ctype="">All Profiles</button>
+        </div>
+        <div class="filter-search-wrap">
+          <input type="text" id="char-search-input" placeholder="Search name, lineage, or attribute..." />
+        </div>
       </div>
 
       <div class="characters-grid" id="characters-container">
@@ -201,8 +260,15 @@
     <!-- TAB 5: SCIENCE BRIDGE -->
     <section id="tab-science-bridge" class="tab-panel">
       <div class="panel-hero">
+        <span class="hero-kicker">Śāstra ⇄ Vijñāna · Interdisciplinary Parallels</span>
         <h2>Vedic ⇄ Modern Science Knowledge Bridge</h2>
-        <p>Direct ontological mappings between ancient Sanskrit treatises and peer-reviewed 21st-century scientific publications.</p>
+        <p>Peer-reviewed physics, neuroscience, cosmology, and systems-biology studies mapped to primary Sanskrit anchors.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-filter-row" id="science-domain-filters">
+          <button class="filter-pill active" type="button" data-domain="">All Domains</button>
+        </div>
       </div>
 
       <div class="science-grid" id="science-links-container">
@@ -213,30 +279,37 @@
     <!-- TAB 6: KNOWLEDGE GRAPH -->
     <section id="tab-knowledge-graph" class="tab-panel">
       <div class="panel-hero">
-        <h2>Vedic Ontology Graph Network</h2>
-        <p>Interactive graph visualization mapping the relationships between Sacred Texts, Philosophies, Characters, Concepts, and Scientific Disciplines.</p>
+        <span class="hero-kicker">Interactive Ontology Network</span>
+        <h2>Vedic Ontology Graph Explorer</h2>
+        <p>Drag nodes to reorganize concepts, hover or click a node to inspect connections between Texts, Seers, Concepts, and Science.</p>
       </div>
 
       <div class="graph-viewport-card">
-        <div class="graph-legend">
-          <span class="legend-item"><span class="legend-dot dot-text"></span> Text</span>
-          <span class="legend-item"><span class="legend-dot dot-char"></span> Character</span>
-          <span class="legend-item"><span class="legend-dot dot-concept"></span> Concept</span>
-          <span class="legend-item"><span class="legend-dot dot-science"></span> Science Domain</span>
+        <div class="graph-toolbar">
+          <div class="graph-legend">
+            <span class="legend-item"><span class="legend-dot dot-text"></span> Text</span>
+            <span class="legend-item"><span class="legend-dot dot-char"></span> Character</span>
+            <span class="legend-item"><span class="legend-dot dot-concept"></span> Concept</span>
+            <span class="legend-item"><span class="legend-dot dot-science"></span> Science Domain</span>
+          </div>
+          <button id="btn-reset-graph" class="ghost-btn" type="button">Reset Layout</button>
         </div>
         <canvas id="knowledge-graph-canvas" width="1100" height="580"></canvas>
-        <div class="graph-hint">💡 Hover and drag nodes to explore connections and ontologies.</div>
+        <div id="graph-node-inspector" class="graph-inspector">💡 Click or drag any node to inspect its connected texts, seers, and scientific concepts.</div>
       </div>
     </section>
 
   </main>
 
   <!-- Word Grammar Modal -->
-  <div id="grammar-modal" class="modal-overlay hidden">
+  <div id="grammar-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-word-title">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="modal-word-title">Word Analysis</h3>
-        <button id="modal-close" class="modal-close-btn">&times;</button>
+        <div class="modal-header-actions">
+          <button id="btn-speak-pada" class="icon-action-btn" type="button" title="Pronounce word">🔊</button>
+          <button id="modal-close" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+        </div>
       </div>
       <div class="modal-body" id="modal-grammar-content">
         <!-- Filled dynamically -->
@@ -244,15 +317,18 @@
     </div>
   </div>
 
+  <!-- Subtle Toast Feedback -->
+  <div id="vis-toast" class="vis-toast hidden" role="status" aria-live="polite"></div>
+
   <footer class="app-footer">
     <div class="footer-inner">
-      <div>🕉️ <strong>Vedic Intelligence System (VIS)</strong> — Free and open to all seekers of knowledge.</div>
+      <div>🕉️ <strong>Vedic Intelligence System (VIS)</strong> — Preserving classical wisdom with modern transparent AI.</div>
       <div class="footer-links">
-        <a href="/docs" target="_blank">OpenAPI Specs</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI Specs</a>
         <span>•</span>
-        <a href="/health" target="_blank">Health</a>
+        <a href="/health" target="_blank" rel="noopener noreferrer">Health</a>
         <span>•</span>
-        <a href="/stats" target="_blank">Corpus Stats</a>
+        <a href="/stats" target="_blank" rel="noopener noreferrer">Corpus Stats</a>
       </div>
     </div>
   </footer>
